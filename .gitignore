@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/**/shelf/
+.idea/workspace.xml
+results/
+data/creditcard.csv

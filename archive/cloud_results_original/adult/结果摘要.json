@@ -1,0 +1,146 @@
+{
+  "dataset": "adult",
+  "title": "Adult Income 收入预测",
+  "n_samples": 32561,
+  "n_features": 50,
+  "pos_ratio": 0.2408,
+  "split": [
+    22792,
+    6512,
+    3257
+  ],
+  "test_metrics": [
+    {
+      "模型": "逻辑回归",
+      "ACC": 0.8603,
+      "Precision": 0.7607,
+      "Recall": 0.6122,
+      "F1": 0.6784,
+      "AUC": 0.9141,
+      "AP": 0.7931
+    },
+    {
+      "模型": "决策树",
+      "ACC": 0.8664,
+      "Precision": 0.8088,
+      "Recall": 0.5829,
+      "F1": 0.6775,
+      "AUC": 0.9098,
+      "AP": 0.7668
+    },
+    {
+      "模型": "KNN",
+      "ACC": 0.8449,
+      "Precision": 0.7149,
+      "Recall": 0.5918,
+      "F1": 0.6476,
+      "AUC": 0.8969,
+      "AP": 0.743
+    },
+    {
+      "模型": "随机森林(融合模型)",
+      "ACC": 0.8726,
+      "Precision": 0.8423,
+      "Recall": 0.5791,
+      "F1": 0.6863,
+      "AUC": 0.9276,
+      "AP": 0.8335
+    }
+  ],
+  "cv_metrics": [
+    {
+      "模型": "随机森林(融合模型)",
+      "CV_AUC": 0.922,
+      "AUC_std": 0.0027,
+      "CV_F1": 0.6736,
+      "F1_std": 0.0069,
+      "CV_ACC": 0.8649,
+      "ACC_std": 0.0026
+    },
+    {
+      "模型": "逻辑回归",
+      "CV_AUC": 0.9082,
+      "AUC_std": 0.0028,
+      "CV_F1": 0.6657,
+      "F1_std": 0.0081,
+      "CV_ACC": 0.8539,
+      "ACC_std": 0.0033
+    },
+    {
+      "模型": "决策树",
+      "CV_AUC": 0.9059,
+      "AUC_std": 0.0024,
+      "CV_F1": 0.6467,
+      "F1_std": 0.0128,
+      "CV_ACC": 0.8553,
+      "ACC_std": 0.0038
+    },
+    {
+      "模型": "KNN",
+      "CV_AUC": 0.8886,
+      "AUC_std": 0.0047,
+      "CV_F1": 0.6477,
+      "F1_std": 0.0113,
+      "CV_ACC": 0.8428,
+      "ACC_std": 0.0046
+    }
+  ],
+  "best_params": {
+    "逻辑回归": {
+      "C": 10
+    },
+    "决策树": {
+      "criterion": "gini",
+      "max_depth": 8,
+      "min_samples_leaf": 20
+    },
+    "KNN": {
+      "n_neighbors": 31,
+      "weights": "uniform"
+    },
+    "随机森林(融合模型)": {
+      "class_weight": null,
+      "max_depth": 16,
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "n_estimators": 200
+    }
+  },
+  "threshold": {
+    "best": 0.32,
+    "default_row": {
+      "阈值": 0.5,
+      "准确率": 0.8726,
+      "精确率": 0.8423,
+      "召回率": 0.5791,
+      "F1": 0.6863,
+      "AUC": 0.9276
+    },
+    "tuned_row": {
+      "阈值": 0.32,
+      "准确率": 0.8545,
+      "精确率": 0.6611,
+      "召回率": 0.8112,
+      "F1": 0.7285,
+      "AUC": 0.9276
+    }
+  },
+  "fusion_gain": {
+    "best_single": "逻辑回归",
+    "auc_before": 0.9082,
+    "auc_after": 0.922,
+    "gain": 0.0138
+  },
+  "top_features": {
+    "marital-status_Married-civ-spouse": 0.1626,
+    "education-num": 0.1564,
+    "capital_net": 0.1371,
+    "capital-gain": 0.0995,
+    "age": 0.0817,
+    "hours-per-week": 0.0516,
+    "marital-status_Never-married": 0.0492,
+    "capital-loss": 0.0347
+  },
+  "note": "Adult Income：32,561 条，14 个原始字段（含 8 个类别字段），类别不平衡（高收入约 24%）",
+  "elapsed_sec": 129.2
+}

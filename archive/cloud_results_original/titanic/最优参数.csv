@@ -1,0 +1,5 @@
+﻿模型,最优参数
+逻辑回归,{'C': 0.01}
+决策树,"{'criterion': 'entropy', 'max_depth': 3, 'min_samples_leaf': 5}"
+KNN,"{'metric': 'manhattan', 'n_neighbors': 7, 'weights': 'uniform'}"
+随机森林(融合模型),"{'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 200}"

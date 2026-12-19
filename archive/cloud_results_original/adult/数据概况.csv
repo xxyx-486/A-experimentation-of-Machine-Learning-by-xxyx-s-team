@@ -1,0 +1,16 @@
+﻿字段,数据类型,缺失数,缺失比例(%),唯一值数
+age,int64,0,0.0,73
+workclass,object,1836,5.64,8
+fnlwgt,int64,0,0.0,21648
+education,object,0,0.0,16
+education-num,int64,0,0.0,16
+marital-status,object,0,0.0,7
+occupation,object,1843,5.66,14
+relationship,object,0,0.0,6
+race,object,0,0.0,5
+sex,object,0,0.0,2
+capital-gain,int64,0,0.0,119
+capital-loss,int64,0,0.0,92
+hours-per-week,int64,0,0.0,94
+native-country,object,583,1.79,41
+income,int64,0,0.0,2

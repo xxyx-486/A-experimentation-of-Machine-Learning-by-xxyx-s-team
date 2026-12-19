@@ -1,0 +1,146 @@
+{
+  "dataset": "titanic",
+  "title": "Titanic 生存预测",
+  "n_samples": 891,
+  "n_features": 10,
+  "pos_ratio": 0.3838,
+  "split": [
+    623,
+    178,
+    90
+  ],
+  "test_metrics": [
+    {
+      "模型": "逻辑回归",
+      "ACC": 0.7556,
+      "Precision": 0.7826,
+      "Recall": 0.5143,
+      "F1": 0.6207,
+      "AUC": 0.8327,
+      "AP": 0.7328
+    },
+    {
+      "模型": "决策树",
+      "ACC": 0.7889,
+      "Precision": 0.7667,
+      "Recall": 0.6571,
+      "F1": 0.7077,
+      "AUC": 0.8457,
+      "AP": 0.7399
+    },
+    {
+      "模型": "KNN",
+      "ACC": 0.8111,
+      "Precision": 0.7812,
+      "Recall": 0.7143,
+      "F1": 0.7463,
+      "AUC": 0.8395,
+      "AP": 0.7501
+    },
+    {
+      "模型": "随机森林(融合模型)",
+      "ACC": 0.7889,
+      "Precision": 0.8333,
+      "Recall": 0.5714,
+      "F1": 0.678,
+      "AUC": 0.8431,
+      "AP": 0.7699
+    }
+  ],
+  "cv_metrics": [
+    {
+      "模型": "随机森林(融合模型)",
+      "CV_AUC": 0.8698,
+      "AUC_std": 0.0203,
+      "CV_F1": 0.745,
+      "F1_std": 0.0297,
+      "CV_ACC": 0.8177,
+      "ACC_std": 0.0213
+    },
+    {
+      "模型": "KNN",
+      "CV_AUC": 0.8566,
+      "AUC_std": 0.0236,
+      "CV_F1": 0.7422,
+      "F1_std": 0.0291,
+      "CV_ACC": 0.8096,
+      "ACC_std": 0.023
+    },
+    {
+      "模型": "逻辑回归",
+      "CV_AUC": 0.8539,
+      "AUC_std": 0.0255,
+      "CV_F1": 0.7149,
+      "F1_std": 0.0354,
+      "CV_ACC": 0.804,
+      "ACC_std": 0.0216
+    },
+    {
+      "模型": "决策树",
+      "CV_AUC": 0.8466,
+      "AUC_std": 0.024,
+      "CV_F1": 0.7359,
+      "F1_std": 0.0362,
+      "CV_ACC": 0.8081,
+      "ACC_std": 0.0246
+    }
+  ],
+  "best_params": {
+    "逻辑回归": {
+      "C": 0.01
+    },
+    "决策树": {
+      "criterion": "entropy",
+      "max_depth": 3,
+      "min_samples_leaf": 5
+    },
+    "KNN": {
+      "metric": "manhattan",
+      "n_neighbors": 7,
+      "weights": "uniform"
+    },
+    "随机森林(融合模型)": {
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 5,
+      "n_estimators": 200
+    }
+  },
+  "threshold": {
+    "best": 0.28,
+    "default_row": {
+      "阈值": 0.5,
+      "准确率": 0.7889,
+      "精确率": 0.8333,
+      "召回率": 0.5714,
+      "F1": 0.678,
+      "AUC": 0.8431
+    },
+    "tuned_row": {
+      "阈值": 0.28,
+      "准确率": 0.7667,
+      "精确率": 0.64,
+      "召回率": 0.9143,
+      "F1": 0.7529,
+      "AUC": 0.8431
+    }
+  },
+  "fusion_gain": {
+    "best_single": "KNN",
+    "auc_before": 0.8566,
+    "auc_after": 0.8698,
+    "gain": 0.0132
+  },
+  "top_features": {
+    "Sex_male": 0.3967,
+    "Fare": 0.1729,
+    "Age": 0.1171,
+    "Pclass": 0.1115,
+    "Cabin_known": 0.078,
+    "FamilySize": 0.0502,
+    "SibSp": 0.0252,
+    "Parch": 0.0244
+  },
+  "note": "Titanic：891 条，二分类，类别较平衡（生还率约 38%）",
+  "elapsed_sec": 28.4
+}

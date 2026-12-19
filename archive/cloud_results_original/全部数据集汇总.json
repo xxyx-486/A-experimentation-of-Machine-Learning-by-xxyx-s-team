@@ -1,0 +1,440 @@
+[
+  {
+    "dataset": "titanic",
+    "title": "Titanic 生存预测",
+    "n_samples": 891,
+    "n_features": 10,
+    "pos_ratio": 0.3838,
+    "split": [
+      623,
+      178,
+      90
+    ],
+    "test_metrics": [
+      {
+        "模型": "逻辑回归",
+        "ACC": 0.7556,
+        "Precision": 0.7826,
+        "Recall": 0.5143,
+        "F1": 0.6207,
+        "AUC": 0.8327,
+        "AP": 0.7328
+      },
+      {
+        "模型": "决策树",
+        "ACC": 0.7889,
+        "Precision": 0.7667,
+        "Recall": 0.6571,
+        "F1": 0.7077,
+        "AUC": 0.8457,
+        "AP": 0.7399
+      },
+      {
+        "模型": "KNN",
+        "ACC": 0.8111,
+        "Precision": 0.7812,
+        "Recall": 0.7143,
+        "F1": 0.7463,
+        "AUC": 0.8395,
+        "AP": 0.7501
+      },
+      {
+        "模型": "随机森林(融合模型)",
+        "ACC": 0.7889,
+        "Precision": 0.8333,
+        "Recall": 0.5714,
+        "F1": 0.678,
+        "AUC": 0.8431,
+        "AP": 0.7699
+      }
+    ],
+    "cv_metrics": [
+      {
+        "模型": "随机森林(融合模型)",
+        "CV_AUC": 0.8698,
+        "AUC_std": 0.0203,
+        "CV_F1": 0.745,
+        "F1_std": 0.0297,
+        "CV_ACC": 0.8177,
+        "ACC_std": 0.0213
+      },
+      {
+        "模型": "KNN",
+        "CV_AUC": 0.8566,
+        "AUC_std": 0.0236,
+        "CV_F1": 0.7422,
+        "F1_std": 0.0291,
+        "CV_ACC": 0.8096,
+        "ACC_std": 0.023
+      },
+      {
+        "模型": "逻辑回归",
+        "CV_AUC": 0.8539,
+        "AUC_std": 0.0255,
+        "CV_F1": 0.7149,
+        "F1_std": 0.0354,
+        "CV_ACC": 0.804,
+        "ACC_std": 0.0216
+      },
+      {
+        "模型": "决策树",
+        "CV_AUC": 0.8466,
+        "AUC_std": 0.024,
+        "CV_F1": 0.7359,
+        "F1_std": 0.0362,
+        "CV_ACC": 0.8081,
+        "ACC_std": 0.0246
+      }
+    ],
+    "best_params": {
+      "逻辑回归": {
+        "C": 0.01
+      },
+      "决策树": {
+        "criterion": "entropy",
+        "max_depth": 3,
+        "min_samples_leaf": 5
+      },
+      "KNN": {
+        "metric": "manhattan",
+        "n_neighbors": 7,
+        "weights": "uniform"
+      },
+      "随机森林(融合模型)": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "n_estimators": 200
+      }
+    },
+    "threshold": {
+      "best": 0.28,
+      "default_row": {
+        "阈值": 0.5,
+        "准确率": 0.7889,
+        "精确率": 0.8333,
+        "召回率": 0.5714,
+        "F1": 0.678,
+        "AUC": 0.8431
+      },
+      "tuned_row": {
+        "阈值": 0.28,
+        "准确率": 0.7667,
+        "精确率": 0.64,
+        "召回率": 0.9143,
+        "F1": 0.7529,
+        "AUC": 0.8431
+      }
+    },
+    "fusion_gain": {
+      "best_single": "KNN",
+      "auc_before": 0.8566,
+      "auc_after": 0.8698,
+      "gain": 0.0132
+    },
+    "top_features": {
+      "Sex_male": 0.3967,
+      "Fare": 0.1729,
+      "Age": 0.1171,
+      "Pclass": 0.1115,
+      "Cabin_known": 0.078,
+      "FamilySize": 0.0502,
+      "SibSp": 0.0252,
+      "Parch": 0.0244
+    },
+    "note": "Titanic：891 条，二分类，类别较平衡（生还率约 38%）",
+    "elapsed_sec": 28.4
+  },
+  {
+    "dataset": "adult",
+    "title": "Adult Income 收入预测",
+    "n_samples": 32561,
+    "n_features": 50,
+    "pos_ratio": 0.2408,
+    "split": [
+      22792,
+      6512,
+      3257
+    ],
+    "test_metrics": [
+      {
+        "模型": "逻辑回归",
+        "ACC": 0.8603,
+        "Precision": 0.7607,
+        "Recall": 0.6122,
+        "F1": 0.6784,
+        "AUC": 0.9141,
+        "AP": 0.7931
+      },
+      {
+        "模型": "决策树",
+        "ACC": 0.8664,
+        "Precision": 0.8088,
+        "Recall": 0.5829,
+        "F1": 0.6775,
+        "AUC": 0.9098,
+        "AP": 0.7668
+      },
+      {
+        "模型": "KNN",
+        "ACC": 0.8449,
+        "Precision": 0.7149,
+        "Recall": 0.5918,
+        "F1": 0.6476,
+        "AUC": 0.8969,
+        "AP": 0.743
+      },
+      {
+        "模型": "随机森林(融合模型)",
+        "ACC": 0.8726,
+        "Precision": 0.8423,
+        "Recall": 0.5791,
+        "F1": 0.6863,
+        "AUC": 0.9276,
+        "AP": 0.8335
+      }
+    ],
+    "cv_metrics": [
+      {
+        "模型": "随机森林(融合模型)",
+        "CV_AUC": 0.922,
+        "AUC_std": 0.0027,
+        "CV_F1": 0.6736,
+        "F1_std": 0.0069,
+        "CV_ACC": 0.8649,
+        "ACC_std": 0.0026
+      },
+      {
+        "模型": "逻辑回归",
+        "CV_AUC": 0.9082,
+        "AUC_std": 0.0028,
+        "CV_F1": 0.6657,
+        "F1_std": 0.0081,
+        "CV_ACC": 0.8539,
+        "ACC_std": 0.0033
+      },
+      {
+        "模型": "决策树",
+        "CV_AUC": 0.9059,
+        "AUC_std": 0.0024,
+        "CV_F1": 0.6467,
+        "F1_std": 0.0128,
+        "CV_ACC": 0.8553,
+        "ACC_std": 0.0038
+      },
+      {
+        "模型": "KNN",
+        "CV_AUC": 0.8886,
+        "AUC_std": 0.0047,
+        "CV_F1": 0.6477,
+        "F1_std": 0.0113,
+        "CV_ACC": 0.8428,
+        "ACC_std": 0.0046
+      }
+    ],
+    "best_params": {
+      "逻辑回归": {
+        "C": 10
+      },
+      "决策树": {
+        "criterion": "gini",
+        "max_depth": 8,
+        "min_samples_leaf": 20
+      },
+      "KNN": {
+        "n_neighbors": 31,
+        "weights": "uniform"
+      },
+      "随机森林(融合模型)": {
+        "class_weight": null,
+        "max_depth": 16,
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "n_estimators": 200
+      }
+    },
+    "threshold": {
+      "best": 0.32,
+      "default_row": {
+        "阈值": 0.5,
+        "准确率": 0.8726,
+        "精确率": 0.8423,
+        "召回率": 0.5791,
+        "F1": 0.6863,
+        "AUC": 0.9276
+      },
+      "tuned_row": {
+        "阈值": 0.32,
+        "准确率": 0.8545,
+        "精确率": 0.6611,
+        "召回率": 0.8112,
+        "F1": 0.7285,
+        "AUC": 0.9276
+      }
+    },
+    "fusion_gain": {
+      "best_single": "逻辑回归",
+      "auc_before": 0.9082,
+      "auc_after": 0.922,
+      "gain": 0.0138
+    },
+    "top_features": {
+      "marital-status_Married-civ-spouse": 0.1626,
+      "education-num": 0.1564,
+      "capital_net": 0.1371,
+      "capital-gain": 0.0995,
+      "age": 0.0817,
+      "hours-per-week": 0.0516,
+      "marital-status_Never-married": 0.0492,
+      "capital-loss": 0.0347
+    },
+    "note": "Adult Income：32,561 条，14 个原始字段（含 8 个类别字段），类别不平衡（高收入约 24%）",
+    "elapsed_sec": 129.2
+  },
+  {
+    "dataset": "creditcard",
+    "title": "Credit Card 欺诈检测",
+    "n_samples": 60473,
+    "n_features": 30,
+    "pos_ratio": 0.0078,
+    "split": [
+      42330,
+      12095,
+      6048
+    ],
+    "test_metrics": [
+      {
+        "模型": "逻辑回归",
+        "ACC": 0.998,
+        "Precision": 0.907,
+        "Recall": 0.8298,
+        "F1": 0.8667,
+        "AUC": 0.9986,
+        "AP": 0.9267
+      },
+      {
+        "模型": "决策树",
+        "ACC": 0.9985,
+        "Precision": 0.9524,
+        "Recall": 0.8511,
+        "F1": 0.8989,
+        "AUC": 0.9484,
+        "AP": 0.8561
+      },
+      {
+        "模型": "KNN",
+        "ACC": 0.9985,
+        "Precision": 1.0,
+        "Recall": 0.8085,
+        "F1": 0.8941,
+        "AUC": 0.9777,
+        "AP": 0.9185
+      },
+      {
+        "模型": "随机森林(融合模型)",
+        "ACC": 0.9983,
+        "Precision": 0.9111,
+        "Recall": 0.8723,
+        "F1": 0.8913,
+        "AUC": 0.999,
+        "AP": 0.948
+      }
+    ],
+    "cv_metrics": [
+      {
+        "模型": "逻辑回归",
+        "CV_AUC": 0.9787,
+        "AUC_std": 0.0065,
+        "CV_F1": 0.8491,
+        "F1_std": 0.0166,
+        "CV_ACC": 0.9979,
+        "ACC_std": 0.0002
+      },
+      {
+        "模型": "随机森林(融合模型)",
+        "CV_AUC": 0.9757,
+        "AUC_std": 0.0074,
+        "CV_F1": 0.8791,
+        "F1_std": 0.0208,
+        "CV_ACC": 0.9982,
+        "ACC_std": 0.0003
+      },
+      {
+        "模型": "KNN",
+        "CV_AUC": 0.9392,
+        "AUC_std": 0.0091,
+        "CV_F1": 0.8459,
+        "F1_std": 0.0227,
+        "CV_ACC": 0.9978,
+        "ACC_std": 0.0003
+      },
+      {
+        "模型": "决策树",
+        "CV_AUC": 0.9341,
+        "AUC_std": 0.0107,
+        "CV_F1": 0.8578,
+        "F1_std": 0.0209,
+        "CV_ACC": 0.9979,
+        "ACC_std": 0.0003
+      }
+    ],
+    "best_params": {
+      "逻辑回归": {
+        "C": 0.1
+      },
+      "决策树": {
+        "criterion": "entropy",
+        "max_depth": 8,
+        "min_samples_leaf": 20
+      },
+      "KNN": {
+        "n_neighbors": 31,
+        "weights": "distance"
+      },
+      "随机森林(融合模型)": {
+        "class_weight": "balanced_subsample",
+        "max_depth": 16,
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "n_estimators": 200
+      }
+    },
+    "threshold": {
+      "best": 0.64,
+      "default_row": {
+        "阈值": 0.5,
+        "准确率": 0.9983,
+        "精确率": 0.9111,
+        "召回率": 0.8723,
+        "F1": 0.8913,
+        "AUC": 0.999
+      },
+      "tuned_row": {
+        "阈值": 0.64,
+        "准确率": 0.9987,
+        "精确率": 1.0,
+        "召回率": 0.8298,
+        "F1": 0.907,
+        "AUC": 0.999
+      }
+    },
+    "fusion_gain": {
+      "best_single": "逻辑回归",
+      "auc_before": 0.9787,
+      "auc_after": 0.9757,
+      "gain": -0.003
+    },
+    "top_features": {
+      "V14": 0.179,
+      "V10": 0.1266,
+      "V4": 0.1088,
+      "V17": 0.1039,
+      "V12": 0.0794,
+      "V11": 0.0671,
+      "V3": 0.0553,
+      "V7": 0.0327
+    },
+    "note": "Credit Card Fraud：原始 284,807 笔交易，其中欺诈 492 笔（占 0.17%）；去重后为控制计算量做分层抽样，保留全部 473 笔欺诈 + 随机 60,000 笔正常，共 60,473 笔",
+    "elapsed_sec": 1228.7
+  }
+]
